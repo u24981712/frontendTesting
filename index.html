@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Task Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="wrap">
+
+    <!-- ===== Connection console strip ===== -->
+    <header class="console">
+      <div class="console-left">
+        <span class="dot" id="statusDot"></span>
+        <span class="console-label">TASK CONSOLE</span>
+        <span class="console-sep">/</span>
+        <span class="console-sub" id="statusText">not connected</span>
+      </div>
+      <div class="console-right">
+        <span class="console-ping" id="pingText">–– ms</span>
+      </div>
+    </header>
+
+    <!-- ===== Title ===== -->
+    <div class="titleblock">
+      <h1>Task Console</h1>
+      <p>A live front end for testing your Express API. Point it at any base URL, add tasks, and watch the requests land.</p>
+    </div>
+
+    <div class="grid">
+
+      <!-- ===== Left: config + add form ===== -->
+      <aside class="panel config-panel">
+        <div class="panel-head">
+          <span class="eyebrow">01 — endpoint</span>
+        </div>
+        <label class="field-label" for="baseUrl">API base URL</label>
+        <div class="url-row">
+          <input type="text" id="baseUrl" placeholder="https://your-app.onrender.com" autocomplete="off" spellcheck="false" />
+          <button id="connectBtn" class="btn btn-ghost">Connect</button>
+        </div>
+        <p class="hint" id="urlHint">Saved locally in this browser.</p>
+
+        <div class="divider"></div>
+
+        <div class="panel-head">
+          <span class="eyebrow">02 — new task</span>
+        </div>
+        <form id="taskForm">
+          <label class="field-label" for="taskTitle">Title</label>
+          <input type="text" id="taskTitle" placeholder="e.g. Deploy to Render" autocomplete="off" required />
+          <button type="submit" class="btn btn-primary full">Add task</button>
+        </form>
+
+        <div class="divider"></div>
+
+        <div class="panel-head">
+          <span class="eyebrow">03 — raw check</span>
+        </div>
+        <button id="echoBtn" class="btn btn-ghost full">Send test echo</button>
+        <pre class="echo-output" id="echoOutput">// response will appear here</pre>
+      </aside>
+
+      <!-- ===== Right: task log ===== -->
+      <section class="panel log-panel">
+        <div class="panel-head log-head">
+          <span class="eyebrow">tasks</span>
+          <span class="count" id="taskCount">0</span>
+        </div>
+
+        <div class="log-table-head">
+          <span>ID</span>
+          <span>TITLE</span>
+          <span>STATUS</span>
+          <span></span>
+        </div>
+
+        <div id="taskLog" class="log-table-body">
+          <div class="empty-state" id="emptyState">
+            <p>No tasks yet.</p>
+            <p class="empty-sub">Connect to your API and add one on the left.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="foot">
+      <span>Built for testing &amp; demo purposes.</span>
+    </footer>
+
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
